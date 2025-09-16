@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Completar Formulario</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h2 {
+      color: #160000;
+    }
+    input {
+      display: block;
+      margin-bottom: 15px;
+      padding: 8px;
+      width: 250px;
+      border: 2px solid #110404c4;
+      border-radius: 5px;
+    }
+    input.error {
+      border-color: rgba(255, 0, 0, 0.699);
+    }
+    input.correcto {
+      border-color: rgb(0, 128, 96);
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      background: #141f024d;
+      color: rgb(255, 255, 255);
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <h2>Formulario de Registro</h2>
+  <form id="registroForm">
+    <label>Nombre:</label>
+    <input type="text" id="nombre">
+    <label>Email:</label>
+    <input type="text" id="email">
+
+    <label>Contraseña:</label>
+    <input type="password" id="password">
+    <button type="button" onclick="validar()">Registrar</button>
+  </form>
+<script>
+  function validar() {
+    const nombre = document.getElementById("nombre");
+    const email = document.getElementById("email");
+    const password = document.getElementById("password");
+    const campos = [nombre, email, password];
+    let valido = true;
+    for (let campo of campos) {
+      campo.classList.remove("error", "correcto");
+
+      if (campo.value.trim() === "") {
+        campo.classList.add("error");
+        valido = false;
+      } else {
+        campo.classList.add("correcto");
+      }
+    }
+    if (valido) {
+      alert("✅ Registro exitoso");
+    } else {
+      alert("❌ Hay campos vacíos");
+    }
+  }
+</script>
+</body>
+</html>
